@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">DAG 中的区块引用关系</title>
+  <desc id="desc">箭头从新区块指向前驱。A、B、C 都引用创世区块。D 引用 A 和 B，E 引用 B 和 C。</desc>
+  <defs>
+    <marker id="blue" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#3468bd" d="M0 0 12 6 0 12Z"/>
+    </marker>
+    <marker id="teal" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#087c72" d="M0 0 12 6 0 12Z"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="839" height="299" rx="14" fill="#f8fafc" stroke="#cfd9e5"/>
+  <g text-anchor="middle" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-weight="600">
+    <g font-size="18" fill="#465569">
+      <text x="132" y="37">第 0 轮</text>
+      <text x="420" y="37">第 1 轮</text>
+      <text x="708" y="37">第 2 轮</text>
+    </g>
+    <path d="M28 55H812" stroke="#dce4ee"/>
+    <g fill="none" stroke-width="2.5">
+      <g stroke="#3468bd" marker-end="url(#blue)">
+        <path d="M354 98C278 98 282 160 208 160"/>
+        <path d="M354 176H208"/>
+        <path d="M354 254C278 254 282 192 208 192"/>
+      </g>
+      <g stroke="#087c72" marker-end="url(#teal)">
+        <path d="M642 129C565 129 564 98 490 98"/>
+        <path d="M642 145C565 145 564 168 490 168"/>
+        <path d="M642 207C565 207 564 184 490 184"/>
+        <path d="M642 223C565 223 564 254 490 254"/>
+      </g>
+    </g>
+    <g font-size="20">
+      <rect x="60" y="148" width="144" height="56" rx="10" fill="#283c56"/>
+      <text x="132" y="183" fill="#ffffff">创世区块</text>
+      <g fill="#e7efff" stroke="#7da3dd" stroke-width="1.5">
+        <rect x="354" y="73" width="132" height="50" rx="10"/>
+        <rect x="354" y="151" width="132" height="50" rx="10"/>
+        <rect x="354" y="229" width="132" height="50" rx="10"/>
+      </g>
+      <g fill="#204f9a">
+        <text x="420" y="105">区块 A</text>
+        <text x="420" y="183">区块 B</text>
+        <text x="420" y="261">区块 C</text>
+      </g>
+      <g fill="#def5ef" stroke="#5bb4a5" stroke-width="1.5">
+        <rect x="642" y="112" width="132" height="50" rx="10"/>
+        <rect x="642" y="190" width="132" height="50" rx="10"/>
+      </g>
+      <g fill="#08665e">
+        <text x="708" y="144">区块 D</text>
+        <text x="708" y="222">区块 E</text>
+      </g>
+    </g>
+  </g>
+</svg>

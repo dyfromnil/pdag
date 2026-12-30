@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440"
+     role="img" aria-labelledby="title desc">
+  <title id="title">从交易入队到区块确认</title>
+  <desc id="desc">客户端通过 gRPC 提交交易并收到入队应答。主节点组块并广播提案，投票节点校验后回传签名投票。票数达到阈值时，主节点通过 TCP 向客户端回报区块摘要和交易数。</desc>
+  <defs>
+    <marker id="blue" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#3468bd" d="M0 0 12 6 0 12Z"/>
+    </marker>
+    <marker id="teal" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#087c72" d="M0 0 12 6 0 12Z"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="839" height="439" rx="14" fill="#f8fafc" stroke="#cfd9e5"/>
+  <path d="M112 62V422M420 62V422M728 62V422" stroke="#acbdcf" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <g text-anchor="middle" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <g fill="#ffffff" font-size="18" font-weight="600">
+      <rect x="22" y="18" width="180" height="44" rx="9" fill="#283c56"/>
+      <text x="112" y="46">压测客户端</text>
+      <rect x="330" y="18" width="180" height="44" rx="9" fill="#275ba8"/>
+      <text x="420" y="46">主节点 N0</text>
+      <rect x="638" y="18" width="180" height="44" rx="9" fill="#076e65"/>
+      <text x="728" y="46">投票节点（含 N0）</text>
+    </g>
+    <g stroke-width="2.25" fill="none">
+      <g stroke="#3468bd" marker-end="url(#blue)">
+        <path d="M112 105H416"/>
+        <path d="M420 148H116" stroke-dasharray="7 4"/>
+        <path d="M420 236H724"/>
+      </g>
+      <g stroke="#087c72" marker-end="url(#teal)">
+        <path d="M728 324H424" stroke-dasharray="7 4"/>
+        <path d="M420 412H116"/>
+      </g>
+    </g>
+    <g fill="#253c59" font-size="17">
+      <text x="266" y="94">通过 gRPC 发送交易</text>
+      <text x="266" y="137">返回入队应答</text>
+      <text x="574" y="225">广播区块、摘要和签名</text>
+      <text x="574" y="313">返回签名投票</text>
+      <text x="266" y="401" fill="#08665e" font-weight="600">通过 TCP 回报区块摘要和交易数</text>
+    </g>
+    <g font-size="17" font-weight="600">
+      <rect x="300" y="166" width="240" height="36" rx="8" fill="#e7efff" stroke="#7da3dd"/>
+      <text x="420" y="190" fill="#204f9a">打包交易，选择前驱</text>
+      <rect x="636" y="254" width="184" height="36" rx="8" fill="#def5ef" stroke="#5bb4a5"/>
+      <text x="728" y="278" fill="#08665e">校验摘要和签名</text>
+      <rect x="300" y="342" width="240" height="36" rx="8" fill="#e7efff" stroke="#7da3dd"/>
+      <text x="420" y="366" fill="#204f9a">票数达到阈值，记录确认</text>
+    </g>
+  </g>
+</svg>

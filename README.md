@@ -86,20 +86,7 @@ tail -n 3 experiment/server0/log/roundBlockNum.csv
 
 ## 交易流程
 
-```mermaid
-sequenceDiagram
-    participant C as 压测客户端
-    participant L as 主节点 N0
-    participant R as 投票节点（含 N0）
-    C->>L: 通过 gRPC 发送 Envelope
-    L-->>C: 消息已入队
-    L->>L: 批量打包、选择前驱、生成区块
-    L->>R: 广播含区块、摘要和签名的提案
-    R->>R: 校验区块头摘要和主节点签名
-    R-->>L: 对区块摘要签名并投票
-    L->>L: 按节点去重，达到阈值后记录确认
-    L-->>C: 通过 TCP 返回区块摘要和交易数
-```
+![交易时序图。客户端先收到入队应答，投票达标后再收到区块确认。](docs/transaction-flow.svg)
 
 1. **发交易。** [客户端](client/client.go)持续生成带编号和时间戳的模拟消息，通过双向 gRPC 流发往 `server0:8689`。[服务端](server/server.go)把消息放入队列后立即应答。此时交易还没有得到投票确认。
 2. **组块。** [打包器](chain/blockcutter/cutter.go)按消息数和字节数切分批次。主节点读取当前队列长度，选择前驱区块，构造区块头。它可以在前一个区块尚未收齐投票时继续提案，默认最多有 8 个区块等待确认。
@@ -114,16 +101,7 @@ sequenceDiagram
 
 [区块头](blockproto/block.proto)中的 `previous_hash` 是一个列表，每个新区块可以引用上一轮的多个不同区块。图中箭头从新区块指向它引用的前驱，第二轮只画出两个区块。
 
-```mermaid
-flowchart RL
-    A["第 1 轮 · A"] --> G["第 0 轮 · 创世区块"]
-    B["第 1 轮 · B"] --> G
-    C["第 1 轮 · C"] --> G
-    D["第 2 轮 · D"] --> A
-    D --> B
-    E["第 2 轮 · E"] --> B
-    E --> C
-```
+![DAG 引用关系。A、B、C 引用创世区块，D 引用 A、B，E 引用 B、C。](docs/dag.svg)
 
 [账本实现](chain/blockledger/ledger.go)为每个区块设置可被下一轮引用的次数，默认是 3。每次选中一个前驱，其剩余次数就减 1。上一轮所有可用次数耗尽后，主节点进入下一轮。
 
